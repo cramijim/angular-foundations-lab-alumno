@@ -27,3 +27,6 @@ Thumbs.db
 # Local uploads and temporary files
 /server/.data/
 /tmp/
+
+# graphify-axet
+.graphify/
