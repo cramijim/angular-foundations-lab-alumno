@@ -15,7 +15,11 @@
       </div>
       <div class="field">
         <label for="status-filter">Estado</label>
-        <select id="status-filter" [value]="status()" (change)="onStatusChange($event)">
+        <select
+          id="status-filter"
+          [value]="status()"
+          (change)="onStatusChange($event)"
+        >
           <option value="all">Todos</option>
           <option value="active">Activo</option>
           <option value="out-of-stock">Sin stock</option>
@@ -25,6 +29,21 @@
     </div>
 
     <!-- TODO: muestra el número de resultados y construye aquí @for, @empty y @switch. -->
-    <div class="todo-box">Construye el catálogo a partir de <code>visibleProducts()</code>.</div>
+    <p>Número de resultados: {{ visibleProducts().length }}</p>
+    @for (product of visibleProducts(); track product.id) {
+    <div class="todo-box" data-testid="product-card">
+      <p>{{ product.name }}</p>
+
+      @switch (product.status) { @case ('active') {
+      <span style="color: green; font-weight: bold">Activo</span>
+      } @case ('out-of-stock') {
+      <span>Sin stock</span>
+      } @case ('archived') {
+      <span>Archivado</span>
+      } }
+    </div>
+    } @empty {
+    <p data-testid="empty-state">No hay productos</p>
+    }
   </section>
 </div>
