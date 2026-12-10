@@ -1,19 +1,30 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+  output,
+} from "@angular/core";
 
-import { DEMO_PRODUCTS } from '@shared/data/catalog.data';
-import { LabHeader } from '@shared/ui/lab-header/lab-header';
+import { DEMO_PRODUCTS } from "@shared/data/catalog.data";
+import { LabHeader } from "@shared/ui/lab-header/lab-header";
 
-import { ProductCard } from './product-card';
+import { ProductCard } from "./product-card";
 
 @Component({
   imports: [LabHeader, ProductCard],
-  templateUrl: './lab-04-page.html',
-  styleUrl: './lab-04-page.css',
+  templateUrl: "./lab-04-page.html",
+  styleUrl: "./lab-04-page.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Lab04Page {
   readonly products = DEMO_PRODUCTS;
   readonly #favoriteIds = signal<ReadonlySet<string>>(new Set());
+
+  // mio para ver que tiene
+  constructor() {
+    console.log(this.products);
+  }
 
   readonly favoriteCount = computed(() => this.#favoriteIds().size);
 
@@ -24,5 +35,13 @@ export default class Lab04Page {
   toggleFavorite(productId: string): void {
     // TODO: crea un Set nuevo, añade o elimina el ID y actualiza el signal.
     void productId;
+    const copia = new Set(this.#favoriteIds());
+    if (copia.has(productId)) {
+      copia.delete(productId);
+    } else {
+      copia.add(productId);
+    }
+
+    this.#favoriteIds.set(copia);
   }
 }

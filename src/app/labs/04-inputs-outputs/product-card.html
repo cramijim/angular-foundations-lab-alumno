@@ -1,3 +1,11 @@
-<article class="todo-box">
-  TODO: representa el producto y emite la intención de cambiar su favorito.
+<article class="todo-box" [class.favorite-card]="favorite()">
+  <p>{{ productoRecibido().name }}</p>
+  <p>{{ productoRecibido().status }}</p>
+  <button
+    aria-label="Añadir a favoritos {{productoRecibido().name}}"
+    (click)="favoriteChange.emit()"
+    [attr.aria-pressed]="favorite()"
+  >
+    ♡
+  </button>
 </article>

@@ -9,6 +9,10 @@ article {
   background: #faf9f6;
 }
 
+.favorite-card {
+  background-color: rgb(191, 209, 164);
+}
+
 h2 {
   font-size: 1.15rem;
 }
