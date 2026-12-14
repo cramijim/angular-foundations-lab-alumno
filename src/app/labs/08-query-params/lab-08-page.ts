@@ -1,13 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from "@angular/core";
+import { ActivatedRoute, Router } from "@angular/router";
 
-import { CATEGORIES, DEMO_PRODUCTS } from '@shared/data/catalog.data';
-import { LabHeader } from '@shared/ui/lab-header/lab-header';
+import { CATEGORIES, DEMO_PRODUCTS } from "@shared/data/catalog.data";
+import { LabHeader } from "@shared/ui/lab-header/lab-header";
 
 @Component({
   imports: [LabHeader],
-  templateUrl: './lab-08-page.html',
-  styleUrl: './lab-08-page.css',
+  templateUrl: "./lab-08-page.html",
+  styleUrl: "./lab-08-page.css",
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class Lab08Page {
@@ -15,11 +21,31 @@ export default class Lab08Page {
   readonly #router = inject(Router);
 
   readonly categories = CATEGORIES;
-  readonly search = signal('');
-  readonly category = signal('');
+  readonly search = signal(
+    this.#route.snapshot.queryParamMap.get("search") ?? "teclado",
+  );
+  readonly category = signal(
+    this.#route.snapshot.queryParamMap.get("category") ?? "hardware",
+  );
 
   readonly visibleProducts = computed(() => {
-    // TODO: deriva los productos de search y category sin mutar los datos.
+    console.log("click");
+    if (this.category() || this.search()) {
+      const newCategory = DEMO_PRODUCTS.filter((productoActual) => {
+        return (
+          this.category() === "" ||
+          productoActual.categoryId === this.category()
+        );
+      }).filter((productoActual) => {
+        return productoActual.name
+          .trim()
+          .toLocaleLowerCase()
+          .includes(this.search().trim().toLocaleLowerCase());
+      });
+
+      return newCategory;
+    }
+
     return DEMO_PRODUCTS;
   });
 
@@ -38,6 +64,17 @@ export default class Lab08Page {
   }
 
   applyFilters(): void {
-    // TODO: navega sobre la misma ruta con query params y elimina valores vacíos.
+    this.#router.navigate([], {
+      relativeTo: this.#route,
+      queryParams: {
+        search: this.search() ? this.search() : null,
+        category: this.category() ? this.category() : null,
+      },
+    });
+  }
+
+  constructor() {
+    console.log(this.categories);
+    console.log(this.category());
   }
 }
