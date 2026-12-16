@@ -18,7 +18,7 @@
           [value]="category()"
           (change)="onCategory($event)"
         >
-          <!-- <option value="">Todas</option> -->
+          <option value="">Todas</option>
           @for (item of categories; track item.id) {
           <option [value]="item.id">{{ item.name }}</option>
           }
